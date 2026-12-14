@@ -6,6 +6,12 @@
 
 <br />
 
+<p>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-Active-0ea5e9?style=for-the-badge" alt="English (Active)" /></a>
+  &nbsp;
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E4%B8%80%E9%94%AE%E5%88%87%E6%8D%A2-1e293b?style=for-the-badge" alt="切换到简体中文" /></a>
+</p>
+
 [![Bridge](https://img.shields.io/badge/python%20bridge-v2.0.0-10b981?style=for-the-badge&logo=python&logoColor=white)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0.0)
 [![Upstream](https://img.shields.io/badge/powered%20by-CurviStrut--Lattice%20v2.0-0ea5e9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/boynextdoor778/CurviStrut-Lattice)
 [![Archive](https://img.shields.io/badge/MATLAB%20archive-v2.0--matlab--baseline-f59e0b?style=for-the-badge)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline)
@@ -23,7 +29,8 @@
   <a href="#%EF%B8%8F-zero-duplication-bridge-architecture">🏗️ Architecture</a> •
   <a href="#-60-second-quick-start">⚡ Quick Start</a> •
   <a href="#-matlab--python-migration-map">🔄 Migration Map</a> •
-  <a href="#%EF%B8%8F-historical-matlab-and-abaqus-workflow">🏛️ Legacy MATLAB/Abaqus</a>
+  <a href="#%EF%B8%8F-historical-matlab-and-abaqus-workflow">🏛️ Legacy MATLAB/Abaqus</a> •
+  <a href="#-star-history--support">⭐ Star Progress</a>
 </p>
 
 </div>
@@ -287,3 +294,41 @@ python postprocess_summary_and_plots.py
 ## 📄 License
 
 This project is released under the **[MIT License](LICENSE)**.
+
+---
+
+## ⭐ Star History & Support
+
+<div align="center">
+
+<p>
+  <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/stargazers">
+    <img src="https://img.shields.io/github/stars/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=Voxel%20Model%20STARS&color=10b981&labelColor=0f172a" alt="Curved_Rod_Voxel_Model Stars" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/boynextdoor778/CurviStrut-Lattice/stargazers">
+    <img src="https://img.shields.io/github/stars/boynextdoor778/CurviStrut-Lattice?style=for-the-badge&logo=github&label=CurviStrut-Lattice%20STARS&color=f59e0b&labelColor=0f172a" alt="CurviStrut-Lattice Stars" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/network/members">
+    <img src="https://img.shields.io/github/forks/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=FORKS&color=38bdf8&labelColor=0f172a" alt="Forks" />
+  </a>
+</p>
+
+<p><sub>If this dual-scale voxel workflow or Python compatibility bridge helps your lattice modeling or 3D printing research, a <b>⭐ Star</b> is always appreciated!</sub></p>
+
+| 🚀 Seed (`1 ⭐`) | 🌱 Early Adopters (`10 ⭐`) | 🔥 Community (`50 ⭐`) | 🏆 Benchmark Archive (`100 ⭐`) |
+| :---: | :---: | :---: | :---: |
+| Dual-Scale Archive + v2 Bridge | Open Issues & User Feedback | Community Lattice Presets | Full Open Metamaterial Hub |
+
+<br />
+
+<a href="https://www.star-history.com/#boynextdoor778/Curved_Rod_Voxel_Model&boynextdoor778/CurviStrut-Lattice&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date" width="85%" />
+  </picture>
+</a>
+
+</div>
