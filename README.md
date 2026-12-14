@@ -4,7 +4,7 @@
 
 Use this repository to check the 16 published Curved-X designs, regenerate a voxel mesh or recover the compression table from the original curves. The Python bridge calls `curvistrut-lattice>=2.0.0.dev1` for geometry, export, mechanics and metrics. MATLAB and Abaqus are only needed for the [historical workflow](#historical-matlab-and-abaqus-workflow).
 
-**Version names.** Git tag `v1.0` in this repository points to `eaf6726`, the snapshot called **“V2.0 Dual-scale simulation and 3D-printing workflow”** in the original README. The tag records the frozen MATLAB/Abaqus release. **CurviStrut-Lattice v2.0** names the separate Python project used by this bridge.
+**Version names.** Git tag `v2.0-matlab-baseline` in this repository points to `eaf6726`, the frozen MATLAB/Abaqus snapshot called **“V2.0 Dual-scale simulation and 3D-printing workflow”** in the original README (kept distinct from the earlier `v1.0` branch at `de8300e`). **CurviStrut-Lattice v2.0** names the separate Python project used by this bridge.
 
 ### Run from two source checkouts
 
