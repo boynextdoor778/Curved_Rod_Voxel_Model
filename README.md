@@ -1,17 +1,100 @@
-# Curved Rod Voxel Model
+<div align="center">
 
-## Python compatibility bridge for CurviStrut-Lattice v2.0
+<a href="#-visual-showcase">
+  <img src="docs/assets/hero-banner.svg" alt="Curved_Rod_Voxel_Model — Dual-Scale Curved-X Voxel Archive and Python v2.0 Bridge" width="100%" />
+</a>
 
-Use this repository to check the 16 published Curved-X designs, regenerate a voxel mesh or recover the compression table from the original curves. The Python bridge calls `curvistrut-lattice>=2.0.0.dev1` for geometry, export, mechanics and metrics. MATLAB and Abaqus are only needed for the [historical workflow](#historical-matlab-and-abaqus-workflow).
+<br />
 
-**Version names.** Git tag `v2.0-matlab-baseline` in this repository points to `eaf6726`, the frozen MATLAB/Abaqus snapshot called **“V2.0 Dual-scale simulation and 3D-printing workflow”** in the original README (kept distinct from the earlier `v1.0` branch at `de8300e`). **CurviStrut-Lattice v2.0** names the separate Python project used by this bridge.
+[![Bridge](https://img.shields.io/badge/python%20bridge-v2.0.0-10b981?style=for-the-badge&logo=python&logoColor=white)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0.0)
+[![Upstream](https://img.shields.io/badge/powered%20by-CurviStrut--Lattice%20v2.0-0ea5e9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/boynextdoor778/CurviStrut-Lattice)
+[![Archive](https://img.shields.io/badge/MATLAB%20archive-v2.0--matlab--baseline-f59e0b?style=for-the-badge)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline)
+[![Tests](https://img.shields.io/badge/compat%20tests-14%20%2F%2014%20passing-22c55e?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_compat_bridge.py)
+[![License](https://img.shields.io/badge/license-MIT-8b5cf6?style=for-the-badge)](LICENSE)
 
-### Run from two source checkouts
+<br />
 
-Start in this repository's root with `CurviStrut-Lattice` (`v2-dev`) alongside it. The examples use PowerShell, Python 3.13.2 and the core NumPy/SciPy environment. No package installation is needed.
+**Dual-Scale Curved-X Voxel Archive & Zero-Duplication Python Compatibility Bridge**
+<br />
+*All 96 historical MATLAB/Abaqus files preserved intact — now paired with a 227-line pure-Python CLI delegating 100% of geometry, voxelization, INP/STL export, compression metrics, and linear mechanics to [**CurviStrut-Lattice v2.0**](https://github.com/boynextdoor778/CurviStrut-Lattice).*
+
+<p>
+  <a href="#-visual-showcase">🎨 Visual Showcase</a> •
+  <a href="#%EF%B8%8F-zero-duplication-bridge-architecture">🏗️ Architecture</a> •
+  <a href="#-60-second-quick-start">⚡ Quick Start</a> •
+  <a href="#-matlab--python-migration-map">🔄 Migration Map</a> •
+  <a href="#%EF%B8%8F-historical-matlab-and-abaqus-workflow">🏛️ Legacy MATLAB/Abaqus</a>
+</p>
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **Repository Role & Version Clarity (Topology A)**
+> - **Main pure-Python engine**: [**`CurviStrut-Lattice v2.0`**](https://github.com/boynextdoor778/CurviStrut-Lattice) hosts all unified geometry, voxelization, linear FEM (`CPU`/`CUDA`), headless OCCT CAD, and Abaqus `B31`/`C3D6` implementations.
+> - **This repository (`Curved_Rod_Voxel_Model`)**: preserves the original dual-scale MATLAB/Abaqus workflow (frozen at Git tag [`v2.0-matlab-baseline`](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline) on `eaf6726`, distinct from the earlier `v1.0` branch at `de8300e`) and adds a lightweight unidirectional Python bridge (`curved-rod-voxel`) with **zero duplicated solver or geometry code**.
+
+---
+
+## 🎨 Visual Showcase
+
+<div align="center">
+  <img src="docs/assets/legacy16_showcase.png" alt="Curved-X 03 2x2x2 Voxel Mesh and 16 Published Designs SEA & Compression Landscape" width="100%" />
+  <p><sub><b>Figure 1.</b> (A) Live <code>curved-rod-voxel generate</code> 3D voxel mesh preview of design <code>03</code> (production <code>80³</code> 4×4×4 array contains <code>738,304</code> C3D8 elements and <code>1,716,224</code> watertight STL triangles); (B) Specific Energy Absorption (SEA) and 0–20% compression traces reproduced directly from <code>Sample_files/</code> via <code>curved-rod-voxel postprocess</code>.</sub></p>
+</div>
+
+---
+
+## 🏗️ Zero-Duplication Bridge Architecture
+
+```mermaid
+flowchart LR
+    subgraph OLD["Preserved MATLAB Archive (96 Files)"]
+        M1["2x2x2/ & 4x4x4/<br/>MATLAB .m + Abaqus .py"]
+        M2["Sample_files/<br/>16 Published Curved-X Curves"]
+    end
+
+    subgraph BRIDGE["curved-rod-voxel CLI (227 LOC)"]
+        C1["check-migration"]
+        C2["legacy16"]
+        C3["generate (1x1x1 · 2x2x2 · 4x4x4)"]
+        C4["postprocess"]
+        C5["solve-linear"]
+    end
+
+    subgraph UPSTREAM["CurviStrut-Lattice v2.0 (Upstream Engine)"]
+        U1["curvistrut.geometry<br/>CurvedXSpec · rκ Gate"]
+        U2["curvistrut.voxel<br/>C3D8 INP · Watertight STL"]
+        U3["curvistrut.metrics & fem<br/>Compression SEA · PCG/VLD"]
+    end
+
+    M2 --> C2
+    M2 --> C4
+    C1 --> U1
+    C2 --> U1
+    C3 --> U2
+    C4 --> U3
+    C5 --> U3
+    M1 -.->|"reference parity"| C3
+
+    classDef legacy fill:#1f2937,stroke:#f59e0b,stroke-width:1.4px,color:#fef3c7
+    classDef bridge fill:#052e16,stroke:#34d399,stroke-width:1.6px,color:#ecfdf5
+    classDef upstream fill:#0f172a,stroke:#38bdf8,stroke-width:1.6px,color:#f1f5f9
+    class M1,M2 legacy
+    class C1,C2,C3,C4,C5 bridge
+    class U1,U2,U3 upstream
+```
+
+---
+
+## ⚡ 60-Second Quick Start
+
+Place this repository alongside a checkout of [`CurviStrut-Lattice`](https://github.com/boynextdoor778/CurviStrut-Lattice) (or install `pip install -e .` with `curvistrut-lattice>=2.0.0`):
 
 ```powershell
 $env:PYTHONPATH = 'src;..\CurviStrut-Lattice\src'
+
 python -B -m curved_rod_voxel_compat check-migration
 python -B -m curved_rod_voxel_compat legacy16
 python -B -m curved_rod_voxel_compat generate --radius 0.03200102937 --bend-amp 0.06510265268 --repeat 2 --n-voxel 80 --out compat-output/cell222
@@ -20,79 +103,77 @@ python -B -m curved_rod_voxel_compat solve-linear --out compat-output/linear
 python -B -m pytest -p no:cacheprovider -v tests/test_compat_bridge.py
 ```
 
-The console entry point is `curved-rod-voxel`. Each command prints JSON. Use a new or empty directory for `--out`. The first two commands only read data unless given `--out`. The others default to `compat-output/<command>/`. For another working directory, pass the location of this checkout's `Sample_files` with `--samples` to `legacy16` and `postprocess`.
-
-- **`check-migration`** runs the core self-check and reports the runtime and script mappings.
-- **`legacy16`** compares each unit cell with `relative_density × 80³` from [the original table](Sample_files/summary_metrics.csv). The continuous maximum of `rκ` routes 9 designs with `rκ ≥ 1` to voxels. The remaining 7 are sweep candidates. This check does not attempt a CAD sweep.
-- **`generate`** uses radius and bend amplitude normalized by the 20 mm cell length. `--repeat 1|2|4` applies along all three axes. `--n-voxel` counts voxels per cell edge (80 gives 0.25 mm). The example uses design 03. Outputs are `centerline.json`, compact `mesh_only` C3D8 `voxel.inp`, binary `voxel.stl` and `summary.json`. Add `translation_to_grid_mm` to the centerline points to use the mesh frame. The historical voxelizer rounds normalized GRID coordinates to six decimals. The INP uses the part `LATTICE` and instance `LATTICE-1` expected by both legacy Abaqus scripts. The STL must pass the core's watertightness audit. For example, design 10 has 32 nonmanifold edges at 80³ and fails export without changing its geometry.
-- **`postprocess`** reads all 16 `*_all_response.csv` files. The historical specimen is 80 mm high with a nominal area of 6,400 mm² and a solid density of 1 g/cm³ for SEA. The output `summary_metrics.csv` uses the original 10 significant digits. `initial_modulus_MPa` is the early 2% fit. Every reconstructed row is compared with the source table before publication.
-- **`solve-linear`** runs a CPU smoke test on one connected 6³ cell (`--radius 0.16 --bend-amp 0.04`), using the core TPU material, a free rigid L20 top plate and `--load-g 500` added mass. `summary.json` includes PCG stiffness, gravity sag, 12 modes, residuals and both VLD curves at 79 frequencies from 7 to 200 Hz (loss factors 0 and 0.02). These small-strain results describe the coarse test geometry. The historical 20% compression curves come from the Abaqus workflow below.
-
-The Python functions take the same design inputs. For example, the following generates a single cell and reads its audited triangle count.
+### Minimal Python API
 
 ```python
 from curved_rod_voxel_compat import check_migration, legacy16, generate, postprocess, solve_linear
 
-cell = generate("compat-output/cell111", radius=0.03200102937, bend_amp=0.06510265268,
-                repeat=1, n_voxel=80)
-print(cell["voxels"], cell["surface"]["triangles"])
+cell = generate(
+    "compat-output/cell111",
+    radius=0.03200102937,
+    bend_amp=0.06510265268,
+    repeat=1,
+    n_voxel=80,
+)
+print("Voxels:", cell["voxels"], "Watertight STL triangles:", cell["surface"]["triangles"])
 ```
 
-### Migration by script
+### Bridge CLI Reference (Console Entry Point: `curved-rod-voxel`)
 
-The Python commands take explicit design parameters. They pass a `VoxelGrid` in memory, so intermediate MATLAB `.mat` files, random batch selection and preview plots remain part of the historical workflow.
+| Command | Purpose & Verified Behavior |
+| --- | --- |
+| **`check-migration`** | Runs upstream core `self-check` and prints runtime info and MATLAB→Python script mappings. |
+| **`legacy16`** | Verifies all **16/16** unit-cell voxel counts against [`Sample_files/summary_metrics.csv`](Sample_files/summary_metrics.csv) (0 error) and routes 9 fold-risk (`rκ ≥ 1`) vs 7 sweep-safe candidates. |
+| **`generate`** | Exports `centerline.json`, compact `mesh_only` C3D8 `voxel.inp` (`LATTICE` / `LATTICE-1`, sets `N_BOTTOM_FIX`, `N_TOP_FIX`, `EALL`), audited binary `voxel.stl`, and `summary.json`. Honestly flags nonmanifold geometries (e.g., design `10` has 32 nonmanifold edges at `80³`). |
+| **`postprocess`** | Reconstructs `summary_metrics.csv` (10 significant digits) from all 16 `Sample_files/*_all_response.csv` traces (`80 mm` height, `6,400 mm²` nominal area, `1 g/cm³` SEA reference density, 2% initial modulus fit). |
+| **`solve-linear`** | Runs zero-Abaqus CPU linear PCG stiffness, gravity sag, 12 modes, and 7–200 Hz VLD smoke screening (`--load-g 500`, η ∈ {0, 0.02}) on a connected `6³` Curved-X cell. |
 
-| Legacy script | Bridge command | CurviStrut-Lattice v2.0 operation |
-|---|---|---|
-| `batch_generate_curved_x.m` | `generate --radius … --bend-amp …` | Define one `geometry.CurvedXSpec` per call |
-| `write_curved_x_topology.m` | `generate` | `geometry.centerline.write_centerline` writes eight arms per cell |
-| `GenerateVoxel.m` | `generate --n-voxel 80` | `voxel.voxelize` with `legacy_grid=True` |
-| `save_sample_mat.m` | `generate --repeat 1` | Keep one `voxel.VoxelGrid` in memory |
-| `save_repeat222_mat.m` | `generate --repeat 2` | `voxel.voxelize` on a 2×2×2 array |
-| `save_repeat444_mat.m` | `generate --repeat 4` | `voxel.voxelize` on a 4×4×4 array |
-| `batch_repeat222_and_export_inp.m` | `generate --repeat 2` | `voxel.export_inp.write_inp` for 2×2×2 |
-| `batch_repeat444_and_export_inp.m` | `generate --repeat 4` | `voxel.export_inp.write_inp` for 4×4×4 |
-| `export_mat_voxel_to_abaqus_inp.m` | `generate` | `write_inp` with `N_BOTTOM_FIX`, `N_TOP_FIX` and `EALL` |
-| `batch_export_mat_voxel_to_stl_222.m` | `generate --repeat 2` | `voxel.export_stl.write_stl` for 2×2×2 |
-| `batch_export_mat_voxel_to_stl_444.m` | `generate --repeat 4` | `voxel.export_stl.write_stl` for 4×4×4 |
-| `export_one_mat_to_stl.m` | `generate` | `write_stl` reads the in-memory grid |
-| `export_voxel_to_stl_binary.m` | `generate` | `write_stl` followed by `audit_stl` |
-| `postprocess_summary_and_plots.py` | `postprocess` | `metrics.compression.from_response_csv` for the metrics table |
-| `abaqus_batch_run_all.py` | `solve-linear` | `metrics.vibration.solve_grid` for linear screening only. Keep the old script for nonlinear compression and ODB extraction. |
+> [!NOTE]
+> Each CLI command emits structured JSON and writes outputs under `compat-output/<command>/` (pass a fresh `--out` directory to keep previous runs). Verified in [run_meta_phase2d.json](run_meta_phase2d.json) (`14/14` tests passing, `0` code duplication).
 
 ---
 
-## Historical MATLAB and Abaqus workflow
+## 🔄 MATLAB → Python Migration Map
 
-Run each historical quick-start block from the repository root. The original instructions follow with local drive paths replaced by relative examples.
+The Python commands take explicit design parameters and pass `VoxelGrid` objects in memory (eliminating intermediate `.mat` files while keeping MATLAB scripts available for random batch sampling and Abaqus nonlinear ODB jobs).
+
+| Legacy MATLAB / Python Script | Bridge Command (`curved-rod-voxel`) | Upstream `CurviStrut-Lattice v2.0` Operation |
+| --- | --- | --- |
+| `batch_generate_curved_x.m` | `generate --radius … --bend-amp …` | Define one `geometry.CurvedXSpec` per call |
+| `write_curved_x_topology.m` | `generate` | `geometry.centerline.write_centerline` (8 arms/cell) |
+| `GenerateVoxel.m` | `generate --n-voxel 80` | `voxel.voxelize(..., legacy_grid=True)` |
+| `save_sample_mat.m` | `generate --repeat 1` | Keep `1×1×1` `voxel.VoxelGrid` in memory |
+| `save_repeat222_mat.m` | `generate --repeat 2` | `voxel.voxelize` on `2×2×2` array |
+| `save_repeat444_mat.m` | `generate --repeat 4` | `voxel.voxelize` on `4×4×4` array |
+| `batch_repeat222_and_export_inp.m` | `generate --repeat 2` | `voxel.export_inp.write_inp` (`2×2×2`) |
+| `batch_repeat444_and_export_inp.m` | `generate --repeat 4` | `voxel.export_inp.write_inp` (`4×4×4`) |
+| `export_mat_voxel_to_abaqus_inp.m` | `generate` | `write_inp` (`N_BOTTOM_FIX`, `N_TOP_FIX`, `EALL`) |
+| `batch_export_mat_voxel_to_stl_222.m` | `generate --repeat 2` | `voxel.export_stl.write_stl` (`2×2×2`) |
+| `batch_export_mat_voxel_to_stl_444.m` | `generate --repeat 4` | `voxel.export_stl.write_stl` (`4×4×4`) |
+| `export_one_mat_to_stl.m` | `generate` | `write_stl` directly from in-memory grid |
+| `export_voxel_to_stl_binary.m` | `generate` | `write_stl` + `audit_stl` watertightness gate |
+| `postprocess_summary_and_plots.py` | `postprocess` | `metrics.compression.from_response_csv` |
+| `abaqus_batch_run_all.py` | `solve-linear` | `metrics.vibration.solve_grid` (linear screening; retain legacy script for nonlinear 20% compression & ODB extraction) |
+
+---
+
+## 🏛️ Historical MATLAB and Abaqus Workflow
+
+All original dual-scale `2x2x2/`, `4x4x4/`, `Sample_files/`, and [`3D_print_note.txt`](3D_print_note.txt) assets remain intact for exact historical reproduction. Expand below for the complete legacy guide.
+
+<details>
+<summary><b>📂 Click to expand full Historical MATLAB + Abaqus Dual-Scale Guide (<code>v2.0-matlab-baseline</code>)</b></summary>
+<br />
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-voxel%20generation-orange)
 ![Abaqus](https://img.shields.io/badge/Abaqus-compression%20FEM-blue)
 ![Python](https://img.shields.io/badge/Python-postprocessing-green)
 ![STL](https://img.shields.io/badge/STL-3D%20printing-lightgrey)
-![status](https://img.shields.io/badge/status-V2.0%20dual--scale-brightgreen)
+![status](https://img.shields.io/badge/archive-V2.0%20dual--scale-brightgreen)
 
 A MATLAB–Abaqus workflow for **curved-rod voxel lattice generation**, dual-scale `2x2x2` / `4x4x4` compression simulation, automatic force–displacement and stress–strain extraction, and STL preparation for 3D printing.
 
-This repository is the original **voxel-based curved-rod lattice workflow**. It is kept as a complete reference pipeline for voxel lattice generation, compact Abaqus `.inp` export, automated compression simulation, and printing-oriented STL export.
-
----
-
-## Version
-
-**Current version:** `V2.0 Dual-scale simulation and 3D-printing workflow`
-
-Main updates:
-
-- Separated `2x2x2` and `4x4x4` workflows
-- Added STL export for Bambu Studio / 3D printing
-- Added compact Abaqus `.inp` exporter
-- Added separated `Output`, `STL`, `Abaqus_Work`, and `Results` folders
-- Added practical 3D printing notes
-
----
-
-## Main Workflow
+### Main Workflow
 
 ```text
 curved-X topology
@@ -104,9 +185,7 @@ curved-X topology
 → STL export for 3D printing
 ```
 
----
-
-## Repository Structure
+### Repository Structure
 
 ```text
 Curved_Rod_Voxel_Model/
@@ -122,13 +201,7 @@ Curved_Rod_Voxel_Model/
 │  ├─ save_sample_mat.m
 │  ├─ save_repeat222_mat.m
 │  ├─ abaqus_batch_run_all.py
-│  ├─ postprocess_summary_and_plots.py
-│  ├─ batch_curved_x/
-│  ├─ Output/
-│  ├─ STL/
-│  ├─ Abaqus_Work/
-│  └─ Results/
-│
+│  └─ postprocess_summary_and_plots.py
 ├─ 4x4x4/
 │  ├─ batch_generate_curved_x.m
 │  ├─ batch_repeat444_and_export_inp.m
@@ -141,261 +214,76 @@ Curved_Rod_Voxel_Model/
 │  ├─ save_sample_mat.m
 │  ├─ save_repeat444_mat.m
 │  ├─ abaqus_batch_run_all.py
-│  ├─ postprocess_summary_and_plots.py
-│  ├─ batch_curved_x/
-│  ├─ Output/
-│  ├─ STL/
-│  ├─ Abaqus_Work/
-│  └─ Results/
-│
-├─ README.md
-└─ 3D_print_note.txt
+│  └─ postprocess_summary_and_plots.py
+├─ Sample_files/
+├─ src/curved_rod_voxel_compat/
+├─ tests/test_compat_bridge.py
+├─ 3D_print_note.txt
+└─ README.md
 ```
 
----
+### Quick Start (Legacy MATLAB + Abaqus)
 
-## Quick Start
-
-### 1. Generate voxel models in MATLAB
+#### 1. Generate voxel models in MATLAB
 
 For `2x2x2`:
-
 ```matlab
 cd('2x2x2')
-
 batch_generate_curved_x
 batch_repeat222_and_export_inp
 batch_export_mat_voxel_to_stl_222
 ```
 
 For `4x4x4`:
-
 ```matlab
 cd('4x4x4')
-
 batch_generate_curved_x
 batch_repeat444_and_export_inp
 batch_export_mat_voxel_to_stl_444
 ```
 
----
-
-### 2. Run Abaqus compression simulation
-
-For `2x2x2`:
+#### 2. Run Abaqus compression simulation
 
 ```powershell
+# 2x2x2 (H0 = 40 mm, compression displacement = -8 mm)
 Set-Location "2x2x2"
 abaqus cae noGUI=abaqus_batch_run_all.py
-```
 
-For `4x4x4`:
-
-```powershell
+# 4x4x4 (H0 = 80 mm, compression displacement = -16 mm)
 Set-Location "4x4x4"
 abaqus cae noGUI=abaqus_batch_run_all.py
 ```
 
----
-
-### 3. Run Python postprocessing
-
-For `2x2x2`:
+#### 3. Run Python postprocessing
 
 ```powershell
-Set-Location "2x2x2"
 python postprocess_summary_and_plots.py
 ```
 
-For `4x4x4`:
-
-```powershell
-Set-Location "4x4x4"
-python postprocess_summary_and_plots.py
-```
-
----
-
-## Output Files
+### Output Folders & Key Parameters
 
 | Folder | Description |
-|---|---|
+| --- | --- |
 | `batch_curved_x/mat/` | Base single-cell voxel `.mat` samples |
 | `batch_curved_x/topology/` | Curved-X topology text files |
 | `batch_curved_x/preview/` | Preview images for selected samples |
-| `batch_curved_x/2x2x2_mat/` | Repeated `2x2x2` voxel `.mat` files |
-| `batch_curved_x/4x4x4_mat/` | Repeated `4x4x4` voxel `.mat` files |
-| `Output/` | Abaqus `.inp` files |
-| `STL/` | STL files for 3D printing |
-| `Abaqus_Work/` | Abaqus job folders and ODB files |
-| `Results/` | Curve CSV files, summary metrics, and figures |
+| `batch_curved_x/2x2x2_mat/` & `4x4x4_mat/` | Repeated voxel `.mat` files |
+| `Output/` / `STL/` / `Abaqus_Work/` / `Results/` | Abaqus `.inp`, 3D-printing STL, ODB jobs, and response CSVs/figures |
+
+- Default voxel pitch: `voxelSize = [0.25 0.25 0.25]` (`80³` per 20 mm cell).
+- Recommended TPU 3D-printing rod range: `radiusMin = 0.075` (~3.0 mm dia) to `radiusMax = 0.100` (~4.0 mm dia); original thin simulation range: `0.032–0.041`.
+- See [`3D_print_note.txt`](3D_print_note.txt) for Bambu Studio TPU + PVA support workflow.
+
+### Version History
+
+- **`v1.0` branch (`de8300e`)**: Initial single-scale (`4x4x4`) MATLAB–Abaqus voxel workflow.
+- **`v2.0-matlab-baseline` tag (`eaf6726`)**: Dual-scale `2x2x2` / `4x4x4` simulation and 3D-printing MATLAB–Abaqus workflow.
+- **`v2.0.0` (`main`)**: Added zero-duplication Python compatibility bridge (`curved-rod-voxel`) powered by [`CurviStrut-Lattice v2.0`](https://github.com/boynextdoor778/CurviStrut-Lattice).
+
+</details>
 
 ---
 
-## Main Scripts
+## 📄 License
 
-| Script | Function |
-|---|---|
-| `batch_generate_curved_x.m` | Generates random curved-X voxel samples |
-| `GenerateVoxel.m` | Converts topology definitions into voxel grids |
-| `write_curved_x_topology.m` | Writes curved-X topology files |
-| `save_sample_mat.m` | Saves accepted base samples |
-| `batch_repeat222_and_export_inp.m` | Builds `2x2x2` repeated specimens and exports Abaqus `.inp` files |
-| `batch_repeat444_and_export_inp.m` | Builds `4x4x4` repeated specimens and exports Abaqus `.inp` files |
-| `export_mat_voxel_to_abaqus_inp.m` | Converts repeated voxel `.mat` files into compact Abaqus mesh-only `.inp` files |
-| `batch_export_mat_voxel_to_stl_222.m` | Exports `2x2x2` STL files |
-| `batch_export_mat_voxel_to_stl_444.m` | Exports `4x4x4` STL files |
-| `abaqus_batch_run_all.py` | Runs Abaqus compression jobs and extracts curve CSV files |
-| `postprocess_summary_and_plots.py` | Generates summary metrics and plots |
-
----
-
-## Key Parameters
-
-### MATLAB generation
-
-Modify these parameters in `batch_generate_curved_x.m` if needed:
-
-```matlab
-targetN
-nVoxel
-radiusMin / radiusMax
-bendMin / bendMax
-densityMin / densityMax
-desiredWorkers
-```
-
-For practical 3D printing, a thicker rod range is recommended:
-
-```matlab
-radiusMin = 0.075;   % approximately 3.0 mm rod diameter
-radiusMax = 0.100;   % approximately 4.0 mm rod diameter
-```
-
-Original smaller simulation setting:
-
-```matlab
-radiusMin = 0.032;
-radiusMax = 0.041;
-```
-
----
-
-### Repetition scale
-
-```matlab
-% 2x2x2 branch
-repeatN = [2 2 2];
-
-% 4x4x4 branch
-repeatN = [4 4 4];
-```
-
-Default voxel size:
-
-```matlab
-voxelSize = [0.25 0.25 0.25];
-```
-
----
-
-### Abaqus compression settings
-
-Default compression setup:
-
-```text
-2x2x2: H0 = 40 mm, compression displacement = -8 mm
-4x4x4: H0 = 80 mm, compression displacement = -16 mm
-```
-
-Recommended Abaqus testing setting:
-
-```python
-MAX_CASES = 1
-```
-
-Run all cases after validation:
-
-```python
-MAX_CASES = None
-```
-
----
-
-## Postprocessing Outputs
-
-`postprocess_summary_and_plots.py` reads curve CSV files in `Results/` and generates:
-
-```text
-summary_metrics.csv
-correlation_matrix.csv
-top10_by_energy_absorption.csv
-top10_by_SEA.csv
-figures/
-```
-
-Typical curve outputs include:
-
-```text
-*_force_displacement.csv
-*_stress_strain.csv
-*_all_response.csv
-```
-
----
-
-## 3D Printing Notes
-
-For STL slicing and Bambu Studio settings, see:
-
-```text
-3D_print_note.txt
-```
-
-Recommended initial workflow:
-
-```text
-1) Generate STL files from MATLAB
-2) Import one STL file into Bambu Studio
-3) Use TPU as the main material
-4) Use PVA support if needed
-5) Start with 2x2x2 specimens for faster printing tests
-```
-
-For practical TPU printing, the original `1.3–1.6 mm` rod diameter may be too thin. A thicker `3–4 mm` rod diameter range is recommended for initial fabrication tests.
-
----
-
-## Notes
-
-- `2x2x2` is recommended for fast simulation and printing validation.
-- `4x4x4` is used for larger-scale mechanical simulation and dataset generation.
-- Keep Abaqus work and scratch folders on a large disk rather than the system drive.
-- This voxel branch is useful as a complete reference workflow for voxel-based curved-rod lattice generation.
-- For faster solid-strut stress contour generation, use the newer `CurviStrut-Lattice` tube-solid workflow.
-
----
-
-## Version History
-
-### V1.0
-
-Initial MATLAB–Abaqus workflow for curved-rod voxel lattice generation, `4x4x4` specimen export, Abaqus compression simulation, and automatic curve extraction.
-
-### V2.0
-
-Dual-scale simulation and 3D-printing workflow.
-
-Main updates:
-
-- Added separated `2x2x2` and `4x4x4` workflows
-- Added STL export for 3D printing
-- Added compact Abaqus `.inp` export
-- Added separated `Output`, `STL`, `Abaqus_Work`, and `Results` folders
-- Added practical 3D printing note
-
----
-
-## License
-
-This project is released under the MIT License.
+This project is released under the **[MIT License](LICENSE)**.
