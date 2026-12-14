@@ -1,0 +1,656 @@
+{
+  "run_id": "run_20261214_phase2d_voxel_compat_bridge",
+  "phase": "2D",
+  "status": "all_four_gates_passed_uncommitted",
+  "verified_utc": "2026-12-14T13:50:36Z",
+  "plan": {
+    "file": "PLAN_PHASE2D.md",
+    "sha256": "2af5189aa35a4520bac31bdfd27074351b9ac69b7f8230385e4abaa7977dde6b"
+  },
+  "repository": {
+    "name": "Curved_Rod_Voxel_Model",
+    "branch": "compat-v2-dev",
+    "head": "eaf6726b3f330b17ef543ec5b59a1170dabda993",
+    "main": "eaf6726b3f330b17ef543ec5b59a1170dabda993",
+    "baseline_tag": "v2.0-matlab-baseline",
+    "baseline_tag_commit": "eaf6726b3f330b17ef543ec5b59a1170dabda993",
+    "baseline_tag_annotated": true,
+    "baseline_tag_note": "Renamed from local v1.0 to avoid refname collision with existing remote branch refs/heads/v1.0 (de8300e)",
+    "removed": "File.gitignore",
+    "staged": false,
+    "commit_created": false,
+    "pushed": false,
+    "branch_switched": false,
+    "worktree_sha256_excluding_self": {
+      ".gitignore": "7532a4883f68734f6ecd27c0eb99de864f114a6533eb1eeee6369c16b06a7e5a",
+      "README.md": "85c8bc97bdbe4dd5a33619c38072cb52017d23497c56d8ff890b7653f9190952",
+      "pyproject.toml": "e6d551ea8b6650c50ae4132af5bbdfcaafbe4f0244c22fbcc836cc7054fa9d7e",
+      "src/curved_rod_voxel_compat/__init__.py": "21ce149bc6bb053ef9a82df4afebed5d6e5abd74e6db14ab79396717768fe81a",
+      "src/curved_rod_voxel_compat/__main__.py": "63cfc8ec68dd5be31b1b63c33ca4cee75001bc5df96ef3976e9f6a39297d732c",
+      "src/curved_rod_voxel_compat/bridge.py": "572ff0104b4d8244be5dceb84384c0ce9f3766ea5f5c0924722980e5dfd0e8b5",
+      "tests/test_compat_bridge.py": "afc10ff09813075b9695af2c11ca81e93a58c1f8e94810d9045df90323b24547"
+    }
+  },
+  "upstream": {
+    "name": "CurviStrut-Lattice",
+    "branch": "v2-dev",
+    "head": "875b4e6fbe138448d4d54ce9a3f5c0d2eac663dc",
+    "source": "src/curvistrut",
+    "access": "read_only",
+    "version": "2.0.0.dev1",
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "scipy": "1.18.1",
+    "cad_available": false,
+    "torch_available": false,
+    "fixtures": {
+      "legacy_curved_x": 5,
+      "sfbls_reference": 3
+    },
+    "straight_voxels": 9112
+  },
+  "environment": {
+    "platform": "win32",
+    "python": "3.13.2",
+    "pytest": "8.4.2",
+    "PYTHONPATH": "src;..\\CurviStrut-Lattice\\src",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "installed_or_upgraded_packages": false,
+    "commercial_solver_runs": 0,
+    "remote_jobs": 0,
+    "gpu_runs": 0
+  },
+  "pytest": {
+    "command": "python -B -m pytest -p no:cacheprovider -v tests/test_compat_bridge.py",
+    "exit_code": 0,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_s": 2.48
+  },
+  "cli": {
+    "command_prefix": "python -B -m curved_rod_voxel_compat",
+    "subcommands": 5,
+    "started_utc": "2026-12-14T13:48:34.074319+00:00",
+    "ended_utc": "2026-12-14T13:48:47.226566+00:00",
+    "invocations": [
+      {
+        "args": [
+          "check-migration",
+          "--out",
+          "<temp>/runtime"
+        ],
+        "exit_code": 0,
+        "seconds": 0.732,
+        "file_count": 1
+      },
+      {
+        "args": [
+          "legacy16",
+          "--out",
+          "<temp>/benchmark"
+        ],
+        "exit_code": 0,
+        "seconds": 0.928,
+        "file_count": 1
+      },
+      {
+        "args": [
+          "generate",
+          "--radius",
+          "0.03200102937",
+          "--bend-amp",
+          "0.06510265268",
+          "--repeat",
+          "1",
+          "--n-voxel",
+          "80",
+          "--out",
+          "<temp>/array1"
+        ],
+        "exit_code": 0,
+        "seconds": 0.676,
+        "file_count": 4
+      },
+      {
+        "args": [
+          "generate",
+          "--radius",
+          "0.03200102937",
+          "--bend-amp",
+          "0.06510265268",
+          "--repeat",
+          "2",
+          "--n-voxel",
+          "80",
+          "--out",
+          "<temp>/array2"
+        ],
+        "exit_code": 0,
+        "seconds": 0.864,
+        "file_count": 4
+      },
+      {
+        "args": [
+          "generate",
+          "--radius",
+          "0.03200102937",
+          "--bend-amp",
+          "0.06510265268",
+          "--repeat",
+          "4",
+          "--n-voxel",
+          "80",
+          "--out",
+          "<temp>/array4"
+        ],
+        "exit_code": 0,
+        "seconds": 2.328,
+        "file_count": 4
+      },
+      {
+        "args": [
+          "postprocess",
+          "--samples",
+          "Sample_files",
+          "--out",
+          "<temp>/compression"
+        ],
+        "exit_code": 0,
+        "seconds": 0.717,
+        "file_count": 2
+      },
+      {
+        "args": [
+          "solve-linear",
+          "--out",
+          "<temp>/linear"
+        ],
+        "exit_code": 0,
+        "seconds": 0.949,
+        "file_count": 1
+      }
+    ],
+    "two_successful_runs_equal": {
+      "export_file_hashes_and_audits": true,
+      "historical_counts_and_routes": true,
+      "compression_csv": true,
+      "linear_summary": true
+    }
+  },
+  "gates": {
+    "2D-1": {
+      "status": "passed",
+      "package_files": 3,
+      "package_lines": 227,
+      "external_imports": [
+        "curvistrut"
+      ],
+      "public_calls_checked": [
+        "CurvedXSpec",
+        "audit_stl",
+        "benchmarks.legacy16",
+        "curvature_check",
+        "from_response_csv",
+        "legacy_specs",
+        "self_check",
+        "solve_grid",
+        "voxelize",
+        "write_centerline",
+        "write_inp",
+        "write_stl"
+      ],
+      "top_level_ocp_or_torch_imports": 0,
+      "optional_modules_loaded": 0,
+      "migrated_script_names": 15,
+      "console_script": {
+        "curved-rod-voxel": "curved_rod_voxel_compat.__main__:main"
+      },
+      "entry_point_resolution": "Parsed pyproject.toml and imported the callable from source. No installation or wheel build.",
+      "implementation_review": "The bridge delegates geometry, voxelization, mesh and surface I/O, compression integration and linear dynamics to curvistrut. Local work covers argument and table mapping, comparisons and output control."
+    },
+    "2D-2": {
+      "status": "passed",
+      "reference": "Sample_files/summary_metrics.csv",
+      "unit_cell_check": "Compared each recomputed count / 80^3 to the exact decimal relative_density for the same case. Matched radius and bendAmp to the core benchmark inputs.",
+      "max_abs_voxel_error": 0,
+      "legacy16": {
+        "n_voxel": 80,
+        "matched": 16,
+        "fold_risk": 9,
+        "sweep": 7,
+        "cases": [
+          {
+            "case_name": "cx_rand_00001_b113_r036_rep444",
+            "voxels": 16096,
+            "route": "voxel",
+            "kappa_max_r": 1.3100272884876845
+          },
+          {
+            "case_name": "cx_rand_00002_b114_r038_rep444",
+            "voxels": 19072,
+            "route": "voxel",
+            "kappa_max_r": 1.4247510830303811
+          },
+          {
+            "case_name": "cx_rand_00003_b065_r032_rep444",
+            "voxels": 11536,
+            "route": "sweep",
+            "kappa_max_r": 0.6237095808577001
+          },
+          {
+            "case_name": "cx_rand_00004_b062_r035_rep444",
+            "voxels": 12976,
+            "route": "sweep",
+            "kappa_max_r": 0.6410245841737341
+          },
+          {
+            "case_name": "cx_rand_00005_b070_r033_rep444",
+            "voxels": 12400,
+            "route": "sweep",
+            "kappa_max_r": 0.712436134266469
+          },
+          {
+            "case_name": "cx_rand_00006_b113_r033_rep444",
+            "voxels": 13424,
+            "route": "voxel",
+            "kappa_max_r": 1.2041652749354508
+          },
+          {
+            "case_name": "cx_rand_00007_b066_r034_rep444",
+            "voxels": 12544,
+            "route": "sweep",
+            "kappa_max_r": 0.6663690892629448
+          },
+          {
+            "case_name": "cx_rand_00008_b085_r035_rep444",
+            "voxels": 13872,
+            "route": "sweep",
+            "kappa_max_r": 0.9450157324512203
+          },
+          {
+            "case_name": "cx_rand_00009_b117_r036_rep444",
+            "voxels": 15936,
+            "route": "voxel",
+            "kappa_max_r": 1.3640291968250569
+          },
+          {
+            "case_name": "cx_rand_00010_b092_r037_rep444",
+            "voxels": 16256,
+            "route": "voxel",
+            "kappa_max_r": 1.0813134886487001
+          },
+          {
+            "case_name": "cx_rand_00011_b102_r036_rep444",
+            "voxels": 15568,
+            "route": "voxel",
+            "kappa_max_r": 1.171301752271953
+          },
+          {
+            "case_name": "cx_rand_00012_b079_r038_rep444",
+            "voxels": 17072,
+            "route": "sweep",
+            "kappa_max_r": 0.9390856542944052
+          },
+          {
+            "case_name": "cx_rand_00013_b101_r034_rep444",
+            "voxels": 13888,
+            "route": "voxel",
+            "kappa_max_r": 1.1041491795650094
+          },
+          {
+            "case_name": "cx_rand_00014_b110_r040_rep444",
+            "voxels": 20080,
+            "route": "voxel",
+            "kappa_max_r": 1.4270567240502616
+          },
+          {
+            "case_name": "cx_rand_00015_b061_r032_rep444",
+            "voxels": 11712,
+            "route": "sweep",
+            "kappa_max_r": 0.5803635489563183
+          },
+          {
+            "case_name": "cx_rand_00016_b105_r038_rep444",
+            "voxels": 18096,
+            "route": "voxel",
+            "kappa_max_r": 1.2923858707031874
+          }
+        ]
+      },
+      "compression": {
+        "files_read": 16,
+        "matched": 16,
+        "table_columns": 22,
+        "metric_columns": 16,
+        "byte_identical": true,
+        "sha256": "62ba80b30437eb4cb17c621dd46b8c4ee5ae082148f908b3aba554e6e2176929",
+        "examples": [
+          {
+            "case_name": "cx_rand_00001_b113_r036_rep444",
+            "max_stress_MPa": "0.03267991971",
+            "initial_modulus_MPa": "0.1935756443",
+            "energy_absorption_J": "1.771020282",
+            "SEA_J_per_g": "0.1100285961"
+          },
+          {
+            "case_name": "cx_rand_00014_b110_r040_rep444",
+            "max_stress_MPa": "0.05641665952",
+            "initial_modulus_MPa": "0.3347969462",
+            "energy_absorption_J": "3.059193865",
+            "SEA_J_per_g": "0.1523502921"
+          }
+        ],
+        "format": "UTF-8 BOM, CRLF, 10 significant digits",
+        "source": "Sample_files/*_all_response.csv",
+        "height_mm": 80,
+        "area_mm2": 6400,
+        "solid_density_g_cm3": 1,
+        "initial_modulus_source": "initial_modulus_2pct_MPa",
+        "output": "summary_metrics.csv"
+      }
+    },
+    "2D-3": {
+      "status": "passed",
+      "export_case": "cx_rand_00003_b065_r032_rep444",
+      "n_voxel_per_cell_edge": 80,
+      "inp": {
+        "element": "C3D8",
+        "mode": "mesh_only",
+        "part": "LATTICE",
+        "instance": "LATTICE-1",
+        "sets": [
+          "N_BOTTOM_FIX",
+          "N_TOP_FIX",
+          "EALL"
+        ],
+        "readback": "Verified all compact node and element IDs, occupied grid cells, eight corner positions, positive affine Jacobians and exact set membership."
+      },
+      "stl": {
+        "format": "binary",
+        "readback": "curvistrut.voxel.export_stl.audit_stl",
+        "volume_abs_tolerance_mm3": 1e-8,
+        "volume_check": "The supplemental volume comparison allows floating-point summation error. Exact equality failed at 2x2x2 by 4.55e-13 mm^3. The topology checks and voxel comparisons are exact.",
+        "nonmanifold_control": {
+          "case": "cx_rand_00010_b092_r037_rep444",
+          "nonmanifold_edges": 32,
+          "export_rejected": true,
+          "geometry_repaired": false,
+          "invalid_stl_published": false
+        }
+      },
+      "exports": [
+        {
+          "repeat": 1,
+          "struts": 8,
+          "min_detJ_mm3": 0.0019531250000000017,
+          "stl_volume_delta_mm3": 0,
+          "voxels": 11536,
+          "nodes": 19305,
+          "bot_nodes": 100,
+          "top_nodes": 100,
+          "shape": [
+            80,
+            80,
+            80
+          ],
+          "h_mm": 0.25,
+          "inp_bytes": 1086597,
+          "stl_bytes": 1369684,
+          "surface": {
+            "triangles": 27392,
+            "expected_triangles": 27392,
+            "signed_volume_mm3": 180.25,
+            "outward_errors": 0,
+            "degenerate_triangles": 0,
+            "repeated_directed_edges": 0,
+            "free_edges": 0,
+            "nonmanifold_edges": 0,
+            "unpaired_edges": 0,
+            "watertight": true
+          },
+          "sha256": {
+            "centerline.json": "fadf77864a859c57795b4fe7808a6296b5119d984f59151d1ebe68377311ccb1",
+            "voxel.inp": "1056e51afd0ea48ef057d09b54110d8d70cbaf064cbca8d8ac5b6c0e78738920",
+            "voxel.stl": "60b4e667b1782666edef7438a0450b94c77b04799f6a7d5838340dbbe4b98a6d"
+          }
+        },
+        {
+          "repeat": 2,
+          "struts": 64,
+          "min_detJ_mm3": 0.0019531250000000017,
+          "stl_volume_delta_mm3": -4.547473508864641e-13,
+          "voxels": 92288,
+          "nodes": 153299,
+          "bot_nodes": 361,
+          "top_nodes": 361,
+          "shape": [
+            160,
+            160,
+            160
+          ],
+          "h_mm": 0.25,
+          "inp_bytes": 9646954,
+          "stl_bytes": 10803284,
+          "surface": {
+            "triangles": 216064,
+            "expected_triangles": 216064,
+            "signed_volume_mm3": 1441.9999999999995,
+            "outward_errors": 0,
+            "degenerate_triangles": 0,
+            "repeated_directed_edges": 0,
+            "free_edges": 0,
+            "nonmanifold_edges": 0,
+            "unpaired_edges": 0,
+            "watertight": true
+          },
+          "sha256": {
+            "centerline.json": "cbb2d4d5cedc058bd808fa7b7ff421d9be7cc45afada338c816a600291ff4d46",
+            "voxel.inp": "092aef93efd944551bea219e4c99c944275c0f3c50fd55d4f9cc98d09153c32c",
+            "voxel.stl": "51babd76408b990be07f60bf45d29bd8731c0a90813a7ed1e0a1bf540ddbd644"
+          }
+        },
+        {
+          "repeat": 4,
+          "struts": 512,
+          "min_detJ_mm3": 0.0019531250000000017,
+          "stl_volume_delta_mm3": 7.275957614183426e-12,
+          "voxels": 738304,
+          "nodes": 1222173,
+          "bot_nodes": 1369,
+          "top_nodes": 1369,
+          "shape": [
+            320,
+            320,
+            320
+          ],
+          "h_mm": 0.25,
+          "inp_bytes": 84934725,
+          "stl_bytes": 85811284,
+          "surface": {
+            "triangles": 1716224,
+            "expected_triangles": 1716224,
+            "signed_volume_mm3": 11536.000000000007,
+            "outward_errors": 0,
+            "degenerate_triangles": 0,
+            "repeated_directed_edges": 0,
+            "free_edges": 0,
+            "nonmanifold_edges": 0,
+            "unpaired_edges": 0,
+            "watertight": true
+          },
+          "sha256": {
+            "centerline.json": "3b0dcba1757713d3326e4ea88a1ad756840b5f53dcd98f7c2bfd9e86890cc7ee",
+            "voxel.inp": "7bb9f821345a727047276bf07bd59df51f212d9de7032a6656d2d75376c3f01c",
+            "voxel.stl": "129d34a1b9e6e163035bd211193a00b8d89c3ad8542a3a8205609374cd3fbb16"
+          }
+        }
+      ],
+      "linear_scope": "One connected 6x6x6 Curved-X cell, CPU small-strain smoke test. No historical nonlinear compression or experimental validation.",
+      "linear": {
+        "top_mode": "rigid_plate_free",
+        "load_g": 500,
+        "linear_sag_mm": 0.07297113421244703,
+        "linear_k0_N_per_mm": 69.30345046699082,
+        "linear_E_app_MPa": 3.4651725233495414,
+        "solver": {
+          "pcg_iterations": 33,
+          "pcg_relative_residual": 3.965603039614108e-11,
+          "pcg_rtol": 1e-10,
+          "gravity_m_s2": 9.80665,
+          "static_rhs": [
+            "system_gravity",
+            "unit_vertical_force_N"
+          ],
+          "eigensolver": "lobpcg",
+          "gmg_dtype": "float32",
+          "lobpcg_iterations": 21,
+          "vcycle_column_calls": 336,
+          "max_eigen_residual": 0.000009425178461233188,
+          "mass_gram_max_error": 3.9935257181776367e-14,
+          "drift_refreshes": 0,
+          "eig_rtol": 0.00001,
+          "device": "cpu",
+          "rhs_batch": 2,
+          "operator_dtype": "float64"
+        },
+        "total_mass_kg": 0.5178718518518518,
+        "voxels": 104,
+        "nodes": 265,
+        "ndof": 609,
+        "linear_sag_500g_mm": 0.07297113421244703,
+        "f1": 7.0005711812686195,
+        "f2": 9.083567821955121,
+        "f3": 9.083567822541077,
+        "f4": 45.94112828510627,
+        "f5": 45.941128285132834,
+        "f6": 58.379639196944815,
+        "f7": 1408.0806522549508,
+        "f8": 1408.0806522556677,
+        "f9": 1760.1687498753506,
+        "f10": 1760.1687498769152,
+        "f11": 1815.6197319854396,
+        "f12": 2015.7362814069788,
+        "f_bend_lin": 9.083567821955121,
+        "f_tors_lin": 7.0005711812686195,
+        "f_z_lin": 58.379639196944815,
+        "coverage": {
+          "Z_effective_mass_ratio": 0.9981568257221074,
+          "Z_mass_at_least_95pct": true,
+          "highest_frequency_Hz": 2015.7362814069788,
+          "covers_200_Hz": true
+        },
+        "VLD": {
+          "0.0": {
+            "points": 79,
+            "mean_7_200_dB": -4.8916031947886
+          },
+          "0.02": {
+            "points": 79,
+            "mean_7_200_dB": -4.9388788979380385
+          }
+        },
+        "topology": {
+          "voxels": 104,
+          "components": 1,
+          "volume_mm3": 3851.8518518518526,
+          "bottom_patches": 4,
+          "top_patches": 4,
+          "bottom_area_mm2": 133.33333333333334,
+          "top_area_mm2": 133.33333333333334
+        },
+        "relative_density_pct": 48.148148148148145,
+        "lattice_mass_kg": 0.004371851851851853,
+        "geometry": {
+          "L_mm": 20,
+          "bend_amp": 0.04,
+          "radius_norm": 0.16,
+          "n_pts_per_arm": 61,
+          "ref_axis": [
+            0,
+            0,
+            1
+          ],
+          "nx": 1,
+          "ny": 1,
+          "nz": 1
+        },
+        "n_voxel": 6,
+        "material": {
+          "E_Pa": 25000000,
+          "nu": 0.47,
+          "rho_kg_m3": 1135
+        },
+        "plate": {
+          "width_m": 0.1,
+          "thickness_m": 0.0005,
+          "base_mass_g": 13.5,
+          "name": "L20_PLATE"
+        },
+        "mode_count": 12
+      },
+      "vld_frequency_range_Hz": [
+        7,
+        200
+      ],
+      "vld_all_native_samples_checked": true
+    },
+    "2D-4": {
+      "status": "passed",
+      "git_diff_check": "passed",
+      "changed_files_outside_allowlist": 0,
+      "upstream_git_status_short": "",
+      "upstream_untracked_or_ignored_artifacts": 0,
+      "historical_readme_body_preserved": true,
+      "historical_examples_made_relative": 6,
+      "windows_absolute_paths_in_delivery": 0,
+      "windows_absolute_paths_in_cli_and_generated_text": 0,
+      "tracked_digest_method": "SHA-256 of UTF-8 lines in git ls-files order. Each line contains the lowercase worktree SHA-256, two spaces, the repository-relative filename and LF.",
+      "protected_asset_paths": [
+        "2x2x2/",
+        "4x4x4/",
+        "Sample_files/",
+        "3D_print_note.txt",
+        "LICENSE"
+      ],
+      "protected_assets_before_and_after": {
+        "sha256": "35b1e0453e8e624c30eec7f4232a93281faeba67b694cad4fc447627624a9862",
+        "count": 96
+      },
+      "upstream_tracked_before_and_after": {
+        "sha256": "ef28833b8b6eb55155c7a4b332ae9f1c584476e449b7310a97f3da62c32a5e9f",
+        "count": 114
+      },
+      "frozen_sha256_verified": "10/10 unchanged",
+      "frozen_reference": "CurviStrut-Lattice/run_meta_phase2c.json integrity.frozen_sha256 and Phase 1 source hashes",
+      "frozen_sha256": {
+        "voxel_frozen/fem_sri_hex.py": "f2ad8137ba5fb65a221dd8e649972a5b0e60c0a62a25b50979f3ebe1fcc8c216",
+        "voxel_frozen/modal_solver.py": "418739b3671807e97a905612d07bc94f741bf27607f04bf2dbb07626afe8588c",
+        "voxel_frozen/vld_superposition.py": "f676765d7dcfe8eee024c8ba03884a9b317a96d7f167f668a77f3fbbe2ab2266",
+        "voxel_frozen/geometry_voxel.py": "3320935cc1b6750f0087fa6f67d49028aeba1568a657a16a8d4d483b1f458322",
+        "voxel_frozen/benchmark_eval.py": "264895c4acdefd4661f8071df81ea799e19b4bbe4a39c2a30cf81c7e9e688f82",
+        "sfbls_cad_kernel/src/sfbls_cad/spec.py": "a021974a932bb81a942c2f4f685d201ec215276a037081d169ad1c997e6c6b8f",
+        "sfbls_cad_kernel/src/sfbls_cad/analytical.py": "d38e0aff4904fa1c0094c2b26befa628a2429ac254f6afc2604c0005aeea13e9",
+        "sfbls_cad_kernel/src/sfbls_cad/kernel_occt.py": "d4831397da593700538de88f3042d01b532fe4d5d61e1675b308558699e6f9e8",
+        "sfbls_cad_kernel/src/sfbls_cad/audit.py": "50006ae525012bf6826120c80b90bf1487fa2321dea14ed95ec248216fdf6900",
+        "sfbls_cad_kernel/src/sfbls_cad/export.py": "d07f0a902aa936106c926484f09c27e2ed3d55ef21f36cb770c7216108b479df"
+      },
+      "cleanup": {
+        "root": "Python system temporary directory (TMPDIR)",
+        "last_cli_suite": {
+          "files_removed": 17,
+          "bytes_removed": 197412579,
+          "subdirectories_removed": 7,
+          "temp_root_absent": true
+        },
+        "remaining_phase2d_scratch_entries": 0,
+        "repo_cache_or_build_artifacts": 0
+      }
+    }
+  }
+}

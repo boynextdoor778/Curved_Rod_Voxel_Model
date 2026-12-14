@@ -26,9 +26,14 @@ archive_old/
 *.inp
 *.mat
 
-# Python cache
+# Python compatibility bridge
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+compat-output/
+*.egg-info/
+build/
+dist/
 
 # MATLAB temporary files
 *.asv

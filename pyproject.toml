@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curved-rod-voxel-compat"
+version = "2.0.0"
+description = "Curved-X compatibility commands for CurviStrut-Lattice"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["curvistrut-lattice>=2.0.0"]
+
+[project.scripts]
+curved-rod-voxel = "curved_rod_voxel_compat.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
