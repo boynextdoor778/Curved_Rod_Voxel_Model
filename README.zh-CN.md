@@ -13,7 +13,7 @@
 </p>
 
 [![Bridge](https://img.shields.io/badge/python%20bridge-v2.0.0-10b981?style=for-the-badge&logo=python&logoColor=white)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0.0)
-[![Upstream](https://img.shields.io/badge/powered%20by-CurviStrut--Lattice%20v2.0-0ea5e9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/boynextdoor778/CurviStrut-Lattice/blob/main/README.zh-CN.md)
+![Upstream](https://img.shields.io/badge/upstream-CurviStrut--Lattice%20v2.0%20%28%E8%AE%BA%E6%96%87%E5%8F%91%E5%B8%83%E5%90%8E%E5%BC%80%E6%94%BE%29-0ea5e9?style=for-the-badge&logo=github&logoColor=white)
 [![Archive](https://img.shields.io/badge/MATLAB%20archive-v2.0--matlab--baseline-f59e0b?style=for-the-badge)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline)
 [![Tests](https://img.shields.io/badge/compat%20tests-14%20%2F%2014%20passing-22c55e?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_compat_bridge.py)
 [![License](https://img.shields.io/badge/license-MIT-8b5cf6?style=for-the-badge)](LICENSE)
@@ -22,7 +22,7 @@
 
 **双尺度 Curved-X 曲杆体素历史归档与零复制 Python 兼容桥**
 <br />
-*完整保留全部 96 个历史 MATLAB/Abaqus 文件 —— 同时配备仅 227 行的纯 Python 兼容命令行，将全部几何构建、体素化、INP/STL 导出、压缩吸能复算与线弹性求解单向委托至 [**CurviStrut-Lattice v2.0**](https://github.com/boynextdoor778/CurviStrut-Lattice/blob/main/README.zh-CN.md)。*
+*完整保留全部 96 个历史 MATLAB/Abaqus 文件 —— 同时配备仅 227 行的纯 Python 兼容命令行，将全部几何构建、体素化、INP/STL 导出、压缩吸能复算与线弹性求解单向委托至 **CurviStrut-Lattice v2.0**（主仓因论文在投暂设为私有，将于论文发布后开放）。*
 
 <p>
   <a href="#-可视化实景展示">🎨 实景展示</a> •
@@ -39,7 +39,7 @@
 
 > [!IMPORTANT]
 > **仓库定位与版本说明（拓扑 A 架构）**
-> - **纯 Python 统一主引擎**：[**`CurviStrut-Lattice v2.0`**](https://github.com/boynextdoor778/CurviStrut-Lattice/blob/main/README.zh-CN.md) 承载全部双几何族、向量化体素化、CPU/CUDA 线弹性求解、无头 OCCT CAD 与 Abaqus `B31`/`C3D6` 核心代码。
+> - **纯 Python 统一主引擎**：**`CurviStrut-Lattice v2.0`** 承载全部双几何族、向量化体素化、CPU/CUDA 线弹性求解、无头 OCCT CAD 与 Abaqus `B31`/`C3D6` 核心代码*（因论文在投暂设为私有，将于论文发布后正式开放）*。
 > - **本仓库（`Curved_Rod_Voxel_Model`）**：完整保留原双尺度 MATLAB/Abaqus 工作流（冻结在 Git Tag [`v2.0-matlab-baseline`](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline) / `eaf6726`，与更早的单尺度 `v1.0` 分支 `de8300e` 明确区分），并新增极简纯 Python 兼容入口 `curved-rod-voxel`，**零重复求解器与几何实现**。
 
 ---
@@ -97,7 +97,7 @@ flowchart LR
 
 ## ⚡ 60 秒快速上手
 
-将本仓库与 [`CurviStrut-Lattice`](https://github.com/boynextdoor778/CurviStrut-Lattice) 并列放置（或直接 `pip install -e .` 关联 `curvistrut-lattice>=2.0.0`）：
+将本仓库与本地 `CurviStrut-Lattice` 主仓并列放置（主仓将于论文发布后开放；开放后亦可通过 `pip install -e .` 关联 `curvistrut-lattice>=2.0.0`）：
 
 ```powershell
 $env:PYTHONPATH = 'src;..\CurviStrut-Lattice\src'
@@ -207,7 +207,7 @@ python postprocess_summary_and_plots.py
 
 - **`v1.0` 分支（`de8300e`）**：初版单尺度（`4x4x4`）MATLAB–Abaqus 曲杆体素仿真工作流。
 - **`v2.0-matlab-baseline` Tag（`eaf6726`）**：双尺度 `2x2x2` / `4x4x4` 仿真与 3D 打印工作流。
-- **`v2.0.0`（`main`）**：新增零复制 Python 兼容桥（`curved-rod-voxel`），单向委托至 [`CurviStrut-Lattice v2.0`](https://github.com/boynextdoor778/CurviStrut-Lattice/blob/main/README.zh-CN.md)。
+- **`v2.0.0`（`main`）**：新增零复制 Python 兼容桥（`curved-rod-voxel`），单向委托至 **`CurviStrut-Lattice v2.0`**（主仓将于论文发布后开放）。
 
 </details>
 
@@ -225,15 +225,15 @@ python postprocess_summary_and_plots.py
 
 <p>
   <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/stargazers">
-    <img src="https://img.shields.io/github/stars/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=Voxel%20Model%20STARS&color=10b981&labelColor=0f172a" alt="Curved_Rod_Voxel_Model Stars" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/boynextdoor778/CurviStrut-Lattice/stargazers">
-    <img src="https://img.shields.io/github/stars/boynextdoor778/CurviStrut-Lattice?style=for-the-badge&logo=github&label=CurviStrut-Lattice%20STARS&color=f59e0b&labelColor=0f172a" alt="CurviStrut-Lattice Stars" />
+    <img src="https://img.shields.io/github/stars/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=STARS&color=f59e0b&labelColor=0f172a" alt="Curved_Rod_Voxel_Model Stars" />
   </a>
   &nbsp;
   <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/network/members">
-    <img src="https://img.shields.io/github/forks/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=FORKS&color=38bdf8&labelColor=0f172a" alt="Forks" />
+    <img src="https://img.shields.io/github/forks/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=FORKS&color=10b981&labelColor=0f172a" alt="Forks" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/watchers">
+    <img src="https://img.shields.io/github/watchers/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=WATCHERS&color=38bdf8&labelColor=0f172a" alt="Watchers" />
   </a>
 </p>
 
@@ -245,11 +245,11 @@ python postprocess_summary_and_plots.py
 
 <br />
 
-<a href="https://www.star-history.com/#boynextdoor778/Curved_Rod_Voxel_Model&boynextdoor778/CurviStrut-Lattice&Date">
+<a href="https://www.star-history.com/#boynextdoor778/Curved_Rod_Voxel_Model&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date" width="85%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model&type=Date" width="85%" />
   </picture>
 </a>
 

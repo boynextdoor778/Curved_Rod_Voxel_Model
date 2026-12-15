@@ -13,7 +13,7 @@
 </p>
 
 [![Bridge](https://img.shields.io/badge/python%20bridge-v2.0.0-10b981?style=for-the-badge&logo=python&logoColor=white)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0.0)
-[![Upstream](https://img.shields.io/badge/powered%20by-CurviStrut--Lattice%20v2.0-0ea5e9?style=for-the-badge&logo=github&logoColor=white)](https://github.com/boynextdoor778/CurviStrut-Lattice)
+![Upstream](https://img.shields.io/badge/upstream-CurviStrut--Lattice%20v2.0%20%28opens%20upon%20paper%20release%29-0ea5e9?style=for-the-badge&logo=github&logoColor=white)
 [![Archive](https://img.shields.io/badge/MATLAB%20archive-v2.0--matlab--baseline-f59e0b?style=for-the-badge)](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline)
 [![Tests](https://img.shields.io/badge/compat%20tests-14%20%2F%2014%20passing-22c55e?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_compat_bridge.py)
 [![License](https://img.shields.io/badge/license-MIT-8b5cf6?style=for-the-badge)](LICENSE)
@@ -22,7 +22,7 @@
 
 **Dual-Scale Curved-X Voxel Archive & Zero-Duplication Python Compatibility Bridge**
 <br />
-*All 96 historical MATLAB/Abaqus files preserved intact — now paired with a 227-line pure-Python CLI delegating 100% of geometry, voxelization, INP/STL export, compression metrics, and linear mechanics to [**CurviStrut-Lattice v2.0**](https://github.com/boynextdoor778/CurviStrut-Lattice).*
+*All 96 historical MATLAB/Abaqus files preserved intact — now paired with a 227-line pure-Python CLI delegating 100% of geometry, voxelization, INP/STL export, compression metrics, and linear mechanics to **CurviStrut-Lattice v2.0** (temporarily private pending manuscript publication).*
 
 <p>
   <a href="#-visual-showcase">🎨 Visual Showcase</a> •
@@ -39,7 +39,7 @@
 
 > [!IMPORTANT]
 > **Repository Role & Version Clarity (Topology A)**
-> - **Main pure-Python engine**: [**`CurviStrut-Lattice v2.0`**](https://github.com/boynextdoor778/CurviStrut-Lattice) hosts all unified geometry, voxelization, linear FEM (`CPU`/`CUDA`), headless OCCT CAD, and Abaqus `B31`/`C3D6` implementations.
+> - **Main pure-Python engine**: **`CurviStrut-Lattice v2.0`** hosts all unified geometry, voxelization, linear FEM (`CPU`/`CUDA`), headless OCCT CAD, and Abaqus `B31`/`C3D6` implementations *(currently kept private pending manuscript publication; public release will follow upon paper publication)*.
 > - **This repository (`Curved_Rod_Voxel_Model`)**: preserves the original dual-scale MATLAB/Abaqus workflow (frozen at Git tag [`v2.0-matlab-baseline`](https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/releases/tag/v2.0-matlab-baseline) on `eaf6726`, distinct from the earlier `v1.0` branch at `de8300e`) and adds a lightweight unidirectional Python bridge (`curved-rod-voxel`) with **zero duplicated solver or geometry code**.
 
 ---
@@ -97,7 +97,7 @@ flowchart LR
 
 ## ⚡ 60-Second Quick Start
 
-Place this repository alongside a checkout of [`CurviStrut-Lattice`](https://github.com/boynextdoor778/CurviStrut-Lattice) (or install `pip install -e .` with `curvistrut-lattice>=2.0.0`):
+Place this repository alongside a local checkout of `CurviStrut-Lattice` (available upon manuscript release; or install `pip install -e .` once `curvistrut-lattice>=2.0.0` is available):
 
 ```powershell
 $env:PYTHONPATH = 'src;..\CurviStrut-Lattice\src'
@@ -285,7 +285,7 @@ python postprocess_summary_and_plots.py
 
 - **`v1.0` branch (`de8300e`)**: Initial single-scale (`4x4x4`) MATLAB–Abaqus voxel workflow.
 - **`v2.0-matlab-baseline` tag (`eaf6726`)**: Dual-scale `2x2x2` / `4x4x4` simulation and 3D-printing MATLAB–Abaqus workflow.
-- **`v2.0.0` (`main`)**: Added zero-duplication Python compatibility bridge (`curved-rod-voxel`) powered by [`CurviStrut-Lattice v2.0`](https://github.com/boynextdoor778/CurviStrut-Lattice).
+- **`v2.0.0` (`main`)**: Added zero-duplication Python compatibility bridge (`curved-rod-voxel`) powered by **`CurviStrut-Lattice v2.0`** *(private pending paper release)*.
 
 </details>
 
@@ -303,15 +303,15 @@ This project is released under the **[MIT License](LICENSE)**.
 
 <p>
   <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/stargazers">
-    <img src="https://img.shields.io/github/stars/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=Voxel%20Model%20STARS&color=10b981&labelColor=0f172a" alt="Curved_Rod_Voxel_Model Stars" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/boynextdoor778/CurviStrut-Lattice/stargazers">
-    <img src="https://img.shields.io/github/stars/boynextdoor778/CurviStrut-Lattice?style=for-the-badge&logo=github&label=CurviStrut-Lattice%20STARS&color=f59e0b&labelColor=0f172a" alt="CurviStrut-Lattice Stars" />
+    <img src="https://img.shields.io/github/stars/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=STARS&color=f59e0b&labelColor=0f172a" alt="Curved_Rod_Voxel_Model Stars" />
   </a>
   &nbsp;
   <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/network/members">
-    <img src="https://img.shields.io/github/forks/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=FORKS&color=38bdf8&labelColor=0f172a" alt="Forks" />
+    <img src="https://img.shields.io/github/forks/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=FORKS&color=10b981&labelColor=0f172a" alt="Forks" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/boynextdoor778/Curved_Rod_Voxel_Model/watchers">
+    <img src="https://img.shields.io/github/watchers/boynextdoor778/Curved_Rod_Voxel_Model?style=for-the-badge&logo=github&label=WATCHERS&color=38bdf8&labelColor=0f172a" alt="Watchers" />
   </a>
 </p>
 
@@ -323,11 +323,11 @@ This project is released under the **[MIT License](LICENSE)**.
 
 <br />
 
-<a href="https://www.star-history.com/#boynextdoor778/Curved_Rod_Voxel_Model&boynextdoor778/CurviStrut-Lattice&Date">
+<a href="https://www.star-history.com/#boynextdoor778/Curved_Rod_Voxel_Model&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model,boynextdoor778/CurviStrut-Lattice&type=Date" width="85%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=boynextdoor778/Curved_Rod_Voxel_Model&type=Date" width="85%" />
   </picture>
 </a>
 
